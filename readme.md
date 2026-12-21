@@ -6,7 +6,7 @@ Built natively on **Amazon S3**, **AWS Lambda (Python 3.12 / `boto3`)**, **Amazo
 
 ---
 
-## Why This Project Exists (The Business Problem)
+## The Business Problem
 
 When enterprises merge vendor spreadsheets from multiple regional procurement teams, raw CSVs routinely contain:
 
@@ -160,30 +160,6 @@ The live pipeline was verified across two synthetic Indian B2B vendor batches (*
 
 ---
 
-## Repository Structure
-
-```text
-aws-serverless-mdm-cleanser/
-├── src/
-│   └── lambda_function.py          # Main Python 3.12 AWS Lambda handler
-├── iam/
-│   └── iam_policy_example.json     # Least-privilege IAM policy template
-├── sample_data/
-│   ├── test_vendors.csv            # Batch 1 raw input (6 rows)
-│   ├── clean_test_vendors.csv      # Batch 1 clean output (2 rows)
-│   ├── quarantine_test_vendors.csv # Batch 1 quarantined output (4 rows)
-│   └── test_vendors_batch2.csv     # Batch 2 cross-batch dedup test (8 rows)
-├── docs/
-│   ├── architecture_diagram.png    # System architecture diagram
-│   ├── lambda_s3_trigger.png       # S3 trigger configuration screenshot
-│   ├── cloudwatch_logs.png         # CloudWatch JSON log screenshot
-│   ├── dynamodb_items.png          # DynamoDB verified records screenshot
-│   └── sns_alert_email.png         # SNS quarantine alert email screenshot
-└── README.md
-```
-
----
-
 ## Known Limitations & Planned Roadmap (Phase 1B)
 
 - **Phase 1B (Planned):** AI-assisted fuzzy company-name duplicate detection using **Amazon Bedrock (`amazon.nova-micro-v1:0`)** with a fail-fast Python pre-filter to catch near-duplicates across different GSTINs (e.g., *"Wipro Tech Ltd"* vs. *"Wipro Technologies Limited"*).
@@ -191,9 +167,5 @@ aws-serverless-mdm-cleanser/
 - **Enterprise Scale Fuzzy Matching:** Replace full table scans with blocking-key DynamoDB GSIs or vector embeddings in Amazon OpenSearch for 100k+ vendor tables.
 
 ---
-
-## Author
-
-**Roshan Sharma**  
-B.Tech. Robotics Engineering, Garden City University, Bengaluru  
+ 
 [GitHub](https://github.com/Rosh264) | [LinkedIn](https://linkedin.com/in/roshan-sharma-rosh)
